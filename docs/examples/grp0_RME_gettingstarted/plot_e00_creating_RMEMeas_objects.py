@@ -44,7 +44,7 @@ print(meas.nom)
 # This example adds a linear uncertainty mechanism with infinite degrees of
 # freedom, because
 # it comes from an external source we trust, and perturbs each element in the
-# nominal data set by 0.001.
+# nominal data set by 0.01.
 # We also add a unique ID to the mechanism name, because we want to be sure
 # that this mechanism will be fully independent in the event someone
 # uses it with other uncertainty objects they might create in their own

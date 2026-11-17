@@ -1,9 +1,9 @@
 """
-Backward compatability module for the Microwave Uncertainty Framework (MUF).
+Backward compatibility module for the Microwave Uncertainty Framework (MUF).
 
 The MUF saves csv files that are distributed across a folder system, with
 an XML file that points to these files and describes their relation ships
-to a nominal value. This module can parse that fodler structure, and save
+to a nominal value. This module can parse that folder structure, and save
 data into that structure so that other uncertainty object schemas in
 the package can read/write to them.
 """
@@ -226,7 +226,7 @@ class MUFMeasParser:
         target_dir : str
             directory where data should be saved
         save_fcn : callable, optional
-            function that saves data in the propper format. Should take
+            function that saves data in the proper format. Should take
             the data to be saved as the first argument and the file path as
             the second.
         save_fcn_extra_args : tuple, optional

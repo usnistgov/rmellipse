@@ -728,7 +728,7 @@ class RMEProp(propagators.Propagator):
 
                 newcats.values[ind] += c.values[ind].astype('T')
             # loop over and assign
-            # since mechnisms with the same name are supposed to be identical,
+            # since mechanisms with the same name are supposed to be identical,
             # don't bother combining the two
             if warn_collisions:
                 warnings.warn(msg, stacklevel=4)
@@ -745,7 +745,7 @@ class RMEProp(propagators.Propagator):
         verbose: bool = False,
     ):
         # make a dof array with dimensions(measurements,paramlocs)
-        # if a measurement doesn't have a parameeter location, fill it with -1,
+        # if a measurement doesn't have a parameter location, fill it with -1,
 
         kwargs = dict(
             xarray_skip_checks=True,
@@ -764,7 +764,7 @@ class RMEProp(propagators.Propagator):
         ]
         arr = np.array(arr1 + arr2)
 
-        # pool dofs across the measurements dimensins
+        # pool dofs across the measurements dimensions
         if arr.size == 0:
             return None
         # only one measurement, dont need to check for matching DOFS
@@ -872,7 +872,7 @@ class RMEProp(propagators.Propagator):
             meta['linear_runtime'] = time.time() - t0
             t0 = time.time()
 
-        # run montecarlo sensitivty analysis
+        # run montecarlo sensitivity analysis
         mc_out = RMEProp._run_montecarlo(
             fun,
             list(process_args),
@@ -944,7 +944,7 @@ class RMEProp(propagators.Propagator):
 
         This function is called automatically by propagate to align and select
         common grid elements of RMEMeas objects so they are suitable for
-        arithemetic and linear algebra.
+        arithmetic and linear algebra.
 
         Parameters
         ----------
@@ -989,7 +989,7 @@ class RMEProp(propagators.Propagator):
             raise Exception(
                 'handling method "'
                 + handle_method
-                + '" not implemented. Accepable methods are '
+                + '" not implemented. Acceptable methods are '
                 + str(acceptable)
             )
         new_args = None
@@ -1251,7 +1251,7 @@ class RMEProp(propagators.Propagator):
         Parameters
         ----------
         measurements : tuple
-            Tuple of measurments being combined.
+            Tuple of measurements being combined.
         sensitivity : bool, optional
             Whether or not sensitivity is being run. The default is False.
         type_a: xr.DataArray,
@@ -1269,10 +1269,10 @@ class RMEProp(propagators.Propagator):
         Returns
         -------
         avgcov : RMEMeas
-            Covariance data on combined measurment.
+            Covariance data on combined measurement.
 
         """
-        # allign uncertainty mechanisms
+        # align uncertainty mechanisms
         # avgcov = None
         # if sensitivity:
         if combine_across_dim is False:
@@ -1407,7 +1407,7 @@ class RMEProp(propagators.Propagator):
         if self.settings['sensitivity']:
             param_set = RMEProp._get_unique_umech_id(*measurements_hg)
 
-            # get unique categories from the RMEMeas obect
+            # get unique categories from the RMEMeas object
             covcats = RMEProp._get_new_categories(
                 param_set,
                 measurements_hg,
@@ -1595,7 +1595,7 @@ class RMEProp(propagators.Propagator):
         if self.settings['sensitivity']:
             param_set = RMEProp._get_unique_umech_id(measurement)
 
-            # get unique categories from the RMEMeas obect
+            # get unique categories from the RMEMeas object
             print('Before')
             covcats = RMEProp._get_new_categories(
                 param_set,

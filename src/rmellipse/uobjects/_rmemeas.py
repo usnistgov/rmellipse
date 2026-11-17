@@ -274,7 +274,7 @@ class RMEMeas[A](GroupSaveable):
 
         # enforce that the umech_id dimension handles strings properly
         self.cast_umechids()
-        # enforce the use of string meatadata
+        # enforce the use of string metadata
         # self.cast_covcats()
         # enforce rule on name of uncertainty/montecarlo dimensions
         # self._validate_conventions()
@@ -1735,7 +1735,7 @@ class RMEMeas[A](GroupSaveable):
 
     def polyfit(self, dim: str, deg: int, apply_cov: bool = True) -> 'RMEMeas':
         """
-        Apply a polynominal fit along dim.
+        Apply a polynomial fit along dim.
 
         Parameters
         ----------
@@ -1896,7 +1896,7 @@ class RMEMeas[A](GroupSaveable):
         """
         Evaluate the output of curvefit.
 
-        Assumes there is a dimension called 'param' that coresponds.
+        Assumes there is a dimension called 'param' that corresponds.
         to the fit coefficients of func. Assumes function is nonlinear
         and iterates over each function evaluation, which can be slow.
 

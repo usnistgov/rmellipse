@@ -63,7 +63,7 @@ meas.add_umech(
 print(meas.stdunc(k=1).cov)
 
 # %%%
-# For linear uncertainties can calculate degrees of freedom
+# For linear uncertainties we can calculate degrees of freedom
 # associated with each measurand.
 print(meas.dof())
 

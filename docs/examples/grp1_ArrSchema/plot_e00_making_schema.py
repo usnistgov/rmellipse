@@ -41,9 +41,9 @@ class ArrayMxNxN(rme.AnnotatedArray):
 
 
 # %%
-# It's possible to define arbitary dimensionality or shape with ellipses.
-# For example, the following schema is an array of arbitary leading dimensions
-# ending in an NxN shape of rows and columns. If the shape is arbitary, then
+# It's possible to define arbitrary dimensionality or shape with ellipses.
+# For example, the following schema is an array of arbitrary leading dimensions
+# ending in an NxN shape of rows and columns. If the shape is arbitrary, then
 # so are the dimension names in the same position. There can be only a single
 # arbitrary specifier. So (...,'N') is okay but (...,'N',...) is not.
 
@@ -126,7 +126,7 @@ class TimeDomainVoltage(rme.AnnotatedArray):
 # Metadata on xarray.DataArrays (and consequently AnnotatedArrays) are stored
 # in the attrs attribute as a dictionary. If your data model is expecting
 # specific structures of metadata, those can be defined using Pydantic datamodels.
-# For example, you may be making a system that records DC measurments, and want
+# For example, you may be making a system that records DC measurements, and want
 # to require that operator, temperature, and source current metadata
 # fields are always present. It's strongly recommended that extra metadata
 # fields be allowed as well.
@@ -138,7 +138,7 @@ class DCMeasurementMetadata(BaseModel):
     # Enable extra fields
     model_config = ConfigDict(extra='allow')
     operator: str
-    temperature_celcius: float
+    temperature_celsius: float
     source_current_amps: float
 
 

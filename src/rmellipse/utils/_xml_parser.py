@@ -65,7 +65,7 @@ class MUFMeasParser:
         super().__init__()
 
         self.etree = None
-        self.parmameter_dict = None
+        self.parameter_dict = None
         self.covariance_dict = None
         self.montecarlo_dict = None
         self.nominal_dict = None
@@ -85,7 +85,7 @@ class MUFMeasParser:
         """
         self.etree = DET.parse(file)
         self.name = self._parse_name()
-        self.parmameter_dict = self._parse_parameter_dict()
+        self.parameter_dict = self._parse_parameter_dict()
         self.covariance_dict = self._parse_covariance_dict()
         self.montecarlo_dict = self._parse_montecarlo_dict()
         self.nominal_dict = self._parse_nominal_dict()
@@ -174,7 +174,7 @@ class MUFMeasParser:
         # Erase old data to avoid confusion
         self.etree = None
         self.name = name
-        self.parmameter_dict = None
+        self.parameter_dict = None
         self.covariance_dict = None
         self.montecarlo_dict = None
         self.nominal_dict = None

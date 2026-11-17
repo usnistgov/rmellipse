@@ -10,7 +10,6 @@ stages:
   - test
   - deploy
 
-
 install_dependencies:
   stage: install
   cache:
@@ -91,9 +90,8 @@ build_test:
     - pip install uv
     - uv build
   rules:
-  - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
-
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
 
 docbuild_test:
   stage: test
@@ -146,8 +144,6 @@ pages:
     - public
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule" # Runs automatically on schedule
-
-
 
 project-package-registry:
   stage: deploy

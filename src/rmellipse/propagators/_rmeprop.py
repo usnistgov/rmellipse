@@ -1075,7 +1075,7 @@ class RMEProp(propagators.Propagator):
             if self.settings['verbose']:
                 title = 'Propagating: ' + fun.__name__
                 underline = '-' * len(title)
-                print('')
+                print()
                 print(title)
                 print(underline)
                 t0 = time.time()

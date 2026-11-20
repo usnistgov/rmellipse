@@ -103,4 +103,5 @@ dev = [
     "sphinx-click",
     "pip-audit>=2.10.1",
     "bandit>=1.9.4",
+    "typos>=1.52.2",
 ]

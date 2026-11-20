@@ -16,6 +16,13 @@ repos:
         name: Format code
         types_or: [ python, pyi, markdown ]
 
+  - repo: local
+    hooks:
+      - id: typos
+        name: Spell check
+        types_or: [python, pyi, markdown, text, shell]
+        stages: [pre-commit, post-checkout, commit-msg]
+
   # Update development requirements
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.

@@ -62,7 +62,10 @@ def _scalar_measurement(
         )
         covcats = xr.DataArray(
             [
-                [categories.get(mechanism_id, {}).get(category, '') for category in category_names]
+                [
+                    categories.get(mechanism_id, {}).get(category, '')
+                    for category in category_names
+                ]
                 for mechanism_id in mechanism_ids
             ],
             dims=('umech_id', 'categories'),
@@ -346,12 +349,8 @@ def test_public_metadata_mergers_align_missing_fields_and_shared_ids():
         merged_categories.sel(umech_id='shared', categories='Owner').item()
         == 'laboratory'
     )
-    assert (
-        merged_categories.sel(umech_id='left', categories='Owner').item() == ''
-    )
-    assert (
-        merged_categories.sel(umech_id='right', categories='Origin').item() == ''
-    )
+    assert merged_categories.sel(umech_id='left', categories='Owner').item() == ''
+    assert merged_categories.sel(umech_id='right', categories='Origin').item() == ''
 
 
 def test_public_category_merge_warns_and_keeps_first_explicit_value():
@@ -454,9 +453,7 @@ def test_physical_selection_preserves_all_uncertainty_representations():
             'quality': ('point', ['reference', 'working']),
         },
     )
-    covdofs = xr.DataArray(
-        [12.0], dims='umech_id', coords={'umech_id': ['source']}
-    )
+    covdofs = xr.DataArray([12.0], dims='umech_id', coords={'umech_id': ['source']})
     covcats = xr.DataArray(
         [['B', 'certificate']],
         dims=('umech_id', 'categories'),

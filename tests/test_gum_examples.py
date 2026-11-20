@@ -134,8 +134,7 @@ def _gauge_block_exact_model(
     """JCGM 101:2008, 9.5.1.5, p. 51 (PDF p. 59), equation (36)."""
     temperature = average_temperature + cyclic_temperature
     return (
-        length_standard
-        * (1 + alpha_standard * (temperature - delta_temperature))
+        length_standard * (1 + alpha_standard * (temperature - delta_temperature))
         + average_difference
         + comparator_random
         + comparator_systematic
@@ -215,9 +214,7 @@ def _lpu_covariance_matrix(results: Sequence[RMEMeas]) -> np.ndarray:
     for result in results:
         nominal = _nominal(result)
         result_components = {
-            str(mechanism): float(
-                (result.cov.sel(umech_id=mechanism).item() - nominal)
-            )
+            str(mechanism): float(result.cov.sel(umech_id=mechanism).item() - nominal)
             for mechanism in result.umech_id
         }
         components.append(result_components)
@@ -398,9 +395,7 @@ def test_jcgm_101_9_2_additive_rectangular_dominant_input():
             upper=np.sqrt(3.0) * standard_uncertainty,
             rng=rng,
         )
-        for index, standard_uncertainty in enumerate(
-            standard_uncertainties, start=1
-        )
+        for index, standard_uncertainty in enumerate(standard_uncertainties, start=1)
     ]
 
     result = _propagate(_additive_model, *inputs)
@@ -494,9 +489,7 @@ def test_jcgm_101_9_4_comparison_loss_monte_carlo(
     reflection_imaginary = _propagate(
         _correlated_normal_model, z1, z2, correlation, 0.005
     )
-    result = _propagate(
-        _comparison_loss_model, reflection_real, reflection_imaginary
-    )
+    result = _propagate(_comparison_loss_model, reflection_real, reflection_imaginary)
     draws_in_micro_units = np.asarray(result.mc) * 1e6
     lower, upper = _shortest_interval(draws_in_micro_units, 0.95)
 
@@ -524,12 +517,8 @@ def test_jcgm_101_9_4_lpu_diagnoses_macroscopic_forward_difference():
         name="z2", nominal=0.0, standard_uncertainty=1.0, rng=rng
     )
     reflection_real = _propagate(_normal_affine_model, z1, 0.0, 0.005)
-    reflection_imaginary = _propagate(
-        _correlated_normal_model, z1, z2, 0.0, 0.005
-    )
-    result = _propagate(
-        _comparison_loss_model, reflection_real, reflection_imaginary
-    )
+    reflection_imaginary = _propagate(_correlated_normal_model, z1, z2, 0.0, 0.005)
+    result = _propagate(_comparison_loss_model, reflection_real, reflection_imaginary)
 
     # Each one-u forward perturbation contributes (0.005)^2.  RME combines
     # those two finite changes in quadrature: sqrt(2) * 25e-6 = 35.36e-6.
@@ -738,17 +727,15 @@ def test_jcgm_102_9_2_multivariate_additive_model(
 
     outputs = _propagate(_multivariate_additive_model, x1, x2, x3)
     assert isinstance(outputs, tuple)
-    samples, means, mc_standard_uncertainties, mc_correlation = (
-        _mc_vector_statistics(outputs)
+    samples, means, mc_standard_uncertainties, mc_correlation = _mc_vector_statistics(
+        outputs
     )
 
     shared_variance = x3_standard_uncertainty**2
-    expected_covariance = np.asarray(
-        [
-            [1.0 + shared_variance, shared_variance],
-            [shared_variance, 1.0 + shared_variance],
-        ]
-    )
+    expected_covariance = np.asarray([
+        [1.0 + shared_variance, shared_variance],
+        [shared_variance, 1.0 + shared_variance],
+    ])
     expected_standard_uncertainty = np.sqrt(1.0 + shared_variance)
     expected_correlation = shared_variance / (1.0 + shared_variance)
 
@@ -898,8 +885,8 @@ def test_jcgm_102_9_3_cartesian_to_polar_monte_carlo(
     )
     outputs = _propagate(_cartesian_to_polar_model, x1, x2)
     assert isinstance(outputs, tuple)
-    _, means, standard_uncertainties, output_correlation = (
-        _mc_vector_statistics(outputs)
+    _, means, standard_uncertainties, output_correlation = _mc_vector_statistics(
+        outputs
     )
 
     # Near the origin this model is highly nonlinear and the angular output

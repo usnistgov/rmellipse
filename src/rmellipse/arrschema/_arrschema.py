@@ -156,9 +156,9 @@ class AnnotatedArray(xr.DataArray):
                     new = new.assign_coords({di: new.coords[di].astype(crd_dtype)})
                 else:
                     new_crd_vals = crd_schema['values']
-                    new = new.assign_coords(
-                        {di: np.array(new_crd_vals).astype(crd_dtype)}
-                    )
+                    new = new.assign_coords({
+                        di: np.array(new_crd_vals).astype(crd_dtype)
+                    })
 
         # recast coordinate and dimension names
         rev_new_shape_spec = list(new_shape_spec)[::-1]
@@ -179,9 +179,9 @@ class AnnotatedArray(xr.DataArray):
                     new = new.assign_coords({di: new.coords[di].astype(crd_dtype)})
                 else:
                     new_crd_vals = crd_schema['values']
-                    new = new.assign_coords(
-                        {di: np.array(new_crd_vals).astype(crd_dtype)}
-                    )
+                    new = new.assign_coords({
+                        di: np.array(new_crd_vals).astype(crd_dtype)
+                    })
 
         # cast to new dtype only if
         # a new dtype has been specified
@@ -407,13 +407,11 @@ class CoordinateSchema(dict):
         dtype: type | None = None,
         units: str | None = None,
     ):
-        self.update(
-            {
-                k: v
-                for k, v in zip(('values', 'dtype', 'units'), (values, dtype, units))
-                if v
-            }
-        )
+        self.update({
+            k: v
+            for k, v in zip(('values', 'dtype', 'units'), (values, dtype, units))
+            if v
+        })
 
 
 class ArraySchema(dict):
@@ -479,18 +477,16 @@ class ArraySchema(dict):
             raise Exception('shape and dims length must match')
         if any([not _allowed_shape_spec(s) for s in shape]):
             raise Exception('shape must be a letter or ...')
-        if any(
-            [
-                not isinstance(
-                    d,
-                    (
-                        str,
-                        type(Ellipsis),
-                    ),
-                )
-                for d in dims
-            ]
-        ):
+        if any([
+            not isinstance(
+                d,
+                (
+                    str,
+                    type(Ellipsis),
+                ),
+            )
+            for d in dims
+        ]):
             raise Exception('dims must be str or ...')
         if any([(s == '...') ^ (d == '...') for s, d in zip(shape, dims)]):
             raise Exception(

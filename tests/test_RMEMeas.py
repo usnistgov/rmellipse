@@ -662,12 +662,8 @@ def test_add_mc_sample_stores_the_first_stochastic_trial_at_zero():
 def test_mc_standard_uncertainty_uses_every_stored_stochastic_trial():
     measurement = RMEMeas(
         name='stochastic-only uncertainty',
-        cov=xr.DataArray(
-            [100.0], dims='umech_id', coords={'umech_id': ['nominal']}
-        ),
-        mc=xr.DataArray(
-            [0.0, 2.0], dims='sample_id', coords={'sample_id': [0, 1]}
-        ),
+        cov=xr.DataArray([100.0], dims='umech_id', coords={'umech_id': ['nominal']}),
+        mc=xr.DataArray([0.0, 2.0], dims='sample_id', coords={'sample_id': [0, 1]}),
     )
 
     assert measurement.stdunc().mc.item() == pytest.approx(1.0)

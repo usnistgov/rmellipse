@@ -504,12 +504,8 @@ def test_unvectorized_keyword_inputs_propagate_linear_and_mc_rows(multiple_outpu
 def test_unvectorized_monte_carlo_preserves_a_single_stochastic_trial():
     measurement = RMEMeas(
         name='one trial',
-        cov=xr.DataArray(
-            [10.0], dims='umech_id', coords={'umech_id': ['nominal']}
-        ),
-        mc=xr.DataArray(
-            [9.5], dims='sample_id', coords={'sample_id': [0]}
-        ),
+        cov=xr.DataArray([10.0], dims='umech_id', coords={'umech_id': ['nominal']}),
+        mc=xr.DataArray([9.5], dims='sample_id', coords={'sample_id': [0]}),
     )
     propagator = RMEProp(
         sensitivity=False,
@@ -533,12 +529,8 @@ def test_unvectorized_monte_carlo_preserves_a_single_stochastic_trial():
 def test_montecarlo_combine_adds_type_a_noise_to_every_trial(monkeypatch):
     measurement = RMEMeas(
         name='combine samples',
-        cov=xr.DataArray(
-            [15.0], dims='umech_id', coords={'umech_id': ['nominal']}
-        ),
-        mc=xr.DataArray(
-            [10.0, 20.0], dims='sample_id', coords={'sample_id': [0, 1]}
-        ),
+        cov=xr.DataArray([15.0], dims='umech_id', coords={'umech_id': ['nominal']}),
+        mc=xr.DataArray([10.0, 20.0], dims='sample_id', coords={'sample_id': [0, 1]}),
     )
     monkeypatch.setattr(
         np.random,

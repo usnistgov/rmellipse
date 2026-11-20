@@ -122,9 +122,10 @@ def max_time_average_power_frequency(
         Approximate temperature from metadata.
     """
 
-    mean_temp = np.mean(
-        [voltages.attrs['temperature_celsius'], current.attrs['temperature_celsius']]
-    )
+    mean_temp = np.mean([
+        voltages.attrs['temperature_celsius'],
+        current.attrs['temperature_celsius'],
+    ])
     power = voltages * current
     time_average = power.mean(dim='time')
     i_max = np.argmax(time_average.data)

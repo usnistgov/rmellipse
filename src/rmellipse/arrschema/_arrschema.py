@@ -41,12 +41,9 @@ def can_cast_dtype(test: 'AnnotatedArray', dtype) -> bool:
 def _allowed_shape_spec(s: object):
     if isinstance(s, int):
         return True
-    if isinstance(s, type(...)):
-        return True
-    elif isinstance(s, str) and s in ALLOWED_SHAPE_SPECS:
-        return True
-    else:
-        return False
+    is_allowed_spec: bool = isinstance(s, str) and s in ALLOWED_SHAPE_SPECS
+    is_ellipsis: bool = isinstance(s, type(...))
+    return bool(is_allowed_spec or is_ellipsis)
 
 
 def convert_h5attrs_to_json_types(attrs: dict) -> dict:

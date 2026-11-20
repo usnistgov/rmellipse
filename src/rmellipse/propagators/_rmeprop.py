@@ -549,8 +549,6 @@ class RMEProp(propagators.Propagator):
 
         return mc_output
 
-        #
-
     @staticmethod
     def _repack_linear_and_mc_outputs(
         name: str,

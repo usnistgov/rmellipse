@@ -144,7 +144,6 @@ def test_common_grid_interp_common():
         assert all(r.cov.d1.values == interp_grid)
         # we should have the same dimension order
         assert r.nom.dims == m.nom.dims
-    pass
 
 
 def setup_VI(N=5):
@@ -657,4 +656,3 @@ def test_generate_error_vectors_uses_requested_observation_axis():
 if __name__ == '__main__':
     # test_combine()
     test_covcats_collisions()
-    pass

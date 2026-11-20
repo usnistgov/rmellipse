@@ -747,7 +747,6 @@ class RMEMeas[A](GroupSaveable):
         self.cov = self.cov.sel(**keep2)
         self.covcats = self.covcats.sel(**keep1)
         self.covdofs = self.covdofs.sel(**keep1)
-        pass
 
     def make_umechs_unique(self, same_uid: bool = False):
         """

@@ -95,7 +95,6 @@ def test_arrschema_groupsaveable():
     with h5py.File(MUTABLE / 'arrschema_groupsaveable.h5', 'w') as f:
         save_object(f, 'zeros', zeros)
         read = load_object(f['zeros'])
-        ...
 
     save_file(MUTABLE / 'arrschema_groupsaveable_file.h5', zeros)
     new_zeros = load_file(MUTABLE / 'arrschema_groupsaveable_file.h5')

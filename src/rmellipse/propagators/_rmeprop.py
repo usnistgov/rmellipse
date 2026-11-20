@@ -706,7 +706,7 @@ class RMEProp(propagators.Propagator):
                             newcats_bad = newcats[mechanism_index]
                             cats_bad = c[mechanism_index]
 
-                            for i in range(0, len(newcats_bad)):
+                            for i in range(len(newcats_bad)):
                                 badind = newcats_bad[i] != cats_bad[i]
                                 msg = (
                                     'CATEGORY MISMATCH on '

@@ -564,7 +564,7 @@ def save_function_saveable(
 
 
 def load_object(
-    saved_object: Union[GROUP, DATASET],
+    saved_object: GROUP | DATASET,
     parent: GROUP_SAVEABLE = None,
     load_big_objects: bool = True,
     vlen_object_encoding: str = str,

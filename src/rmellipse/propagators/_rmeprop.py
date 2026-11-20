@@ -1155,7 +1155,7 @@ class RMEProp(propagators.Propagator):
     def _generate_error_vectors(
         measurements: tuple,
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         sensitivity: bool = False,
         combine_basename: str = 'combine',
         generate_across_dim: bool | str = False,
@@ -1306,10 +1306,10 @@ class RMEProp(propagators.Propagator):
         self,
         *measurements: 'uobjs.RMEMeas',
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         combine_basename: str = 'combined',
         add_uuid: bool = True,
-        combine_categories: dict[str] = {'Type': 'A'},
+        combine_categories: dict[str, str] = {'Type': 'A'},
     ) -> 'uobjs.RMEMeas':
         """
         Combine repeated measurements with uncertainty into a single measurement.
@@ -1507,10 +1507,10 @@ class RMEProp(propagators.Propagator):
         measurement: 'uobjs.RMEMeas',
         dim: str,
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         combine_basename: str = 'combined',
         add_uuid: bool = True,
-        combine_categories: dict[str] = {'Type': 'A'},
+        combine_categories: dict[str, str] = {'Type': 'A'},
     ) -> 'uobjs.RMEMeas':
         """
         Combine repeated measurements that are within a single RMEMeas object

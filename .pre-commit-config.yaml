@@ -14,7 +14,7 @@ repos:
       # Run the formatter.
       - id: ruff-format
         name: Format code
-        types_or: [ python, pyi ]
+        types_or: [ python, pyi, markdown ]
 
   # Update development requirements
   - repo: https://github.com/astral-sh/uv-pre-commit

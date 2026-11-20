@@ -791,7 +791,7 @@ def load_dataarray_saveable(
     # print(data_set.name)
 
     if '__annotatedarray__.__module__' in o.attrs:
-        o = try_to_cast_annnotated_array(o)
+        o = try_to_cast_annotated_array(o)
 
     return o
 
@@ -804,7 +804,7 @@ def custom_formatwarning(msg, category, filename, lineno, line=None):
 # Override the default formatting behavior
 
 
-def try_to_cast_annnotated_array(o: object):
+def try_to_cast_annotated_array(o: object):
     old_format = warnings.formatwarning
     warnings.formatwarning = custom_formatwarning
     try:

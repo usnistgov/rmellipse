@@ -2,18 +2,20 @@ default_stages: [pre-commit, post-checkout]
 default_install_hook_types: [pre-commit, post-checkout, commit-msg]
 repos:
   # RUFF formatter
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
-    rev: v0.13.2
+  - repo: local
     hooks:
       # Run the linter.
       - id: ruff-check
         name: Lint Code
         types_or: [ python, pyi ]
+        language: system # https://prek.j178.dev/0.5.5/local-hooks/#local-hooks
+        entry: uv run ruff check
         args: [ --fix ]
       # Run the formatter.
       - id: ruff-format
         name: Format code
+        language: system # https://prek.j178.dev/0.5.5/local-hooks/#local-hooks
+        entry: uv run ruff format
         types_or: [ python, pyi, markdown ]
 
   - repo: local
@@ -55,10 +57,10 @@ repos:
       - id: check-executables-have-shebangs # Ensures that (non-binary) executables have a shebang.
 
   # Update development requirements
-  - repo: https://github.com/astral-sh/uv-pre-commit
-    # uv version.
-    rev: 0.8.22
+  - repo: local
     hooks:
       - id: uv-export
-        name: dev dependencies
+        name: Export development dependencies
+        language: system
+        entry: uv export
         args: [--only-group, dev, --output-file, dev_deps.txt]

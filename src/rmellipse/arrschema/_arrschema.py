@@ -7,7 +7,8 @@ import numpy as np
 import uuid
 import copy
 from types import EllipsisType
-from typing import Mapping, Any, Tuple, Self, Callable
+from typing import Any, Self
+from collections.abc import Mapping, Callable
 from pathlib import Path
 import yaml
 import json
@@ -18,7 +19,6 @@ import jsonschema
 from jsonschema.exceptions import ValidationError as JsonSchemaValidationError
 import inspect
 import os
-from typing import Type
 from enum import Enum
 
 from typing import TYPE_CHECKING

@@ -15,7 +15,8 @@ import time
 import uuid
 import warnings
 from functools import wraps
-from typing import Union, Callable, ParamSpec, TypeVar
+from typing import Union, ParamSpec, TypeVar
+from collections.abc import Callable
 
 # Define type variables to capture original signatures dynamically
 P = ParamSpec('P')  # Captures arguments (*args, **kwargs)

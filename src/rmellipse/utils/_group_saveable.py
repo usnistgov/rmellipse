@@ -26,7 +26,8 @@ import importlib
 import numpy
 import xarray as xr
 from abc import ABC
-from typing import Union, NewType, Callable  # , TypeVar , abstractmethod
+from typing import Union, NewType
+from collections.abc import Callable
 from rmellipse.arrschema import AnnotatedArray
 import h5py
 import warnings

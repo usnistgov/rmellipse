@@ -1085,8 +1085,7 @@ class GroupSaveable(GROUP_SAVEABLE):
             if self.parent is not None:
                 return self.parent.get_root()
 
-        else:
-            return self
+        return self
 
     def look_up_node(self, unique_id: str) -> GROUP_SAVEABLE:
         """

@@ -1,3 +1,5 @@
+#! /usr/bin/env sh
+
 mkdir code-profiles
 filename=$(basename "$1")
 output="code-profiles/${filename}.dat"

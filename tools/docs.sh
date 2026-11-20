@@ -1,3 +1,5 @@
+#! /usr/bin/env sh
+
 echo "arguments: serve open clean html html-multiversioned html-multiversioned-ci"
 echo "You have provided the following arguments $1"
 set -e

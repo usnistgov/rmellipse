@@ -8,7 +8,7 @@ import numpy as np
 import h5py
 from pydantic import BaseModel
 from typing import Literal
-import rmellipse.arrschema as arrschema
+from rmellipse import arrschema
 from rmellipse.utils import load_object, save_object, save_file, load_file
 
 

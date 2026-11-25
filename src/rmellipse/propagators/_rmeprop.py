@@ -7,7 +7,7 @@ on the xarray package.
 
 # These need to be imported this way to delay access
 # to the underlying classes to avoid a circular import error
-import rmellipse.propagators as propagators
+from rmellipse import propagators
 import rmellipse.uobjects as uobjs
 import numpy as np
 import xarray as xr

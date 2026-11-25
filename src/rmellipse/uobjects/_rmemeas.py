@@ -9,7 +9,7 @@ import warnings
 
 # These need to be imported this way to delay access
 # to the underlying classes to avoid a circular import error
-import rmellipse.propagators as propagators
+from rmellipse import propagators
 from rmellipse.arrschema import AnnotatedArray, ArraySchema, ValidationError
 from rmellipse.utils import GroupSaveable, load_object
 import h5py

@@ -13,6 +13,7 @@ myModule = ["*.s2p","*.hdf5"]
 
 [tool.ruff.lint]
 ignore = ["F401","E501","F403","F841","E741","I001","E402"]
+extend-select = ["W292"]
 preview = true
 
 [tool.ruff.format]

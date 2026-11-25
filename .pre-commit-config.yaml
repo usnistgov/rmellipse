@@ -23,6 +23,15 @@ repos:
         types_or: [python, pyi, markdown, text, shell]
         stages: [pre-commit, post-checkout, commit-msg]
 
+  - repo: local
+    hooks:
+      - id: zuban
+        name: Type check
+        language: system
+        entry: uv run zuban check
+        types_or: [python, pyi]
+        stages: [pre-commit, post-checkout]
+
   # Update development requirements
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.

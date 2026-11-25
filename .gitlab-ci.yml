@@ -35,10 +35,10 @@ bandit_scan:
     reports:
       junit: bandit-report.xml
   rules:
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^development.*$/"'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^stable.*$/"'
-  - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
-  - if: $CI_PIPELINE_SOURCE == "schedule" # Runs automatically on schedule
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^development.*$/"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^stable.*$/"'
+    - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
+    - if: $CI_PIPELINE_SOURCE == "schedule" # Runs automatically on schedule
   allow_failure: True
 
 pip_audit_scan:
@@ -60,25 +60,25 @@ pip_audit_scan:
   # Remove the line below if you want failing audits to break your build
   allow_failure: True
   rules:
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^development.*$/"'
-  - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^stable.*$/"'
-  - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
-  - if: $CI_PIPELINE_SOURCE == "schedule" # Runs automatically on schedule
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^development.*$/"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ "/^stable.*$/"'
+    - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
+    - if: $CI_PIPELINE_SOURCE == "schedule" # Runs automatically on schedule
 
 unit_test:
   stage: test
   script:
-  - *build-env
-  - chmod +x ./tools/test.sh
-  - ./tools/test.sh
-  coverage: '/TOTAL.+ ([0-9]{1,3}%)/'
+    - *build-env
+    - chmod +x ./tools/test.sh
+    - ./tools/test.sh
+  coverage: "/TOTAL.+ ([0-9]{1,3}%)/"
   artifacts:
     when: always
     reports:
       junit: tests/report.xml
   rules:
-  - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
 
 build_test:
   stage: test
@@ -98,13 +98,12 @@ docbuild_test:
   variables:
     GIT_STRATEGY: clone
   script:
-  - *build-env
-  - chmod +x ./tools/docs.sh
-  - ./tools/docs.sh html
+    - *build-env
+    - chmod +x ./tools/docs.sh
+    - ./tools/docs.sh html
   rules:
-  - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
-
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: '$CI_COMMIT_REF_NAME =~ "/^development.*$/" || $CI_COMMIT_REF_NAME =~ "/^stable.*$/"'
 
 # Deploy jobs occur at the creation of a tag,
 # which is used to generate version numbers in the pyproject.toml file
@@ -118,30 +117,30 @@ pages:
   variables:
     GIT_STRATEGY: clone
   script:
-  - *build-env
-  # this fetches the remote and tracks all the origin branches
-  # as locals so that sphinx multiversion can recognize them
-  - git fetch --all
-  - git branch -r | grep -v '\->' | while read remote; do git branch --track "${remote#origin/}" "$remote"; done
-  - chmod +x ./tools/docs.sh
-  - ./tools/docs.sh html-multiversioned-ci
-  # clone the ipages repo on github
-  - git clone https://oauth2:$NIST_IPAGES_TOKEN@github.com/usnistgov/rmellipse-ipages.git nist-pages
-  - git config --global user.email "daniel.c.gray@nist.gov"
-  - git config --global user.name "d-c-gray"
-  # removes any subdirectories in the
-  # i-pages repo, those are build files.
-  - rm -rf nist-pages/*/
-  - cp -R public/* nist-pages
-  # move to the cloned folder
-  - cd nist-pages
-  - touch .nojekyll
-  - git add .
-  - git diff-index --quiet HEAD || git commit -m "updating docs - automated"
-  - git push
+    - *build-env
+    # this fetches the remote and tracks all the origin branches
+    # as locals so that sphinx multiversion can recognize them
+    - git fetch --all
+    - git branch -r | grep -v '\->' | while read remote; do git branch --track "${remote#origin/}" "$remote"; done
+    - chmod +x ./tools/docs.sh
+    - ./tools/docs.sh html-multiversioned-ci
+    # clone the ipages repo on github
+    - git clone https://oauth2:$NIST_IPAGES_TOKEN@github.com/usnistgov/rmellipse-ipages.git nist-pages
+    - git config --global user.email "daniel.c.gray@nist.gov"
+    - git config --global user.name "d-c-gray"
+    # removes any subdirectories in the
+    # i-pages repo, those are build files.
+    - rm -rf nist-pages/*/
+    - cp -R public/* nist-pages
+    # move to the cloned folder
+    - cd nist-pages
+    - touch .nojekyll
+    - git add .
+    - git diff-index --quiet HEAD || git commit -m "updating docs - automated"
+    - git push
   artifacts:
     paths:
-    - public
+      - public
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule" # Runs automatically on schedule
 

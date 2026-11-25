@@ -13,11 +13,13 @@ myModule = ["*.s2p","*.hdf5"]
 
 [tool.ruff.lint]
 ignore = ["F401","E501","F403","F841","E741","I001","E402"]
+preview = true
 
 [tool.ruff.format]
 quote-style = "single"
 indent-style = "space"
 docstring-code-format = true
+preview = true
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"

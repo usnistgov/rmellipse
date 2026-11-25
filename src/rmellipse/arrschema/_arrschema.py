@@ -22,12 +22,13 @@ import os
 from enum import Enum
 
 from typing import TYPE_CHECKING
+import string
 
 if TYPE_CHECKING:
     import xarray
 
 
-ALLOWED_SHAPE_SPECS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+ALLOWED_SHAPE_SPECS = string.ascii_letters
 ALLOWED_SHAPE_SPECS = list(ALLOWED_SHAPE_SPECS) + ['...', ...]
 UNSPECIFIED_SPECS = ('...', ...)
 
@@ -332,7 +333,7 @@ class AnnotatedArray(xr.DataArray):
 
         # drop the dimensions no longer needed
         if drop_dims:
-            sel_dict = {k: 0 for k in drop_dims}
+            sel_dict = dict.fromkeys(drop_dims, 0)
             out = out.isel(sel_dict, drop=True)
 
         # rename dimensions as requested

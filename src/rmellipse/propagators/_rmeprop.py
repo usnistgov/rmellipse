@@ -1421,7 +1421,7 @@ class RMEProp(propagators.Propagator):
             # tag all the new type a mechanisms with a uuid
             combine_categories['combine_id'] = str(uuid.uuid4())
             new_mechs = [str(k) for k in typeA.umech_id.values]
-            new_categories = {k: combine_categories for k in new_mechs}
+            new_categories = dict.fromkeys(new_mechs, combine_categories)
 
             # add extra rows to categories for each new mechanism
             try:
@@ -1611,7 +1611,7 @@ class RMEProp(propagators.Propagator):
             # tag all the new type a mechanisms with a uuid
             combine_categories['combine_id'] = str(uuid.uuid4())
             new_mechs = [str(k) for k in typeA.umech_id.values]
-            new_categories = {k: combine_categories for k in new_mechs}
+            new_categories = dict.fromkeys(new_mechs, combine_categories)
 
             # add extra rows to categories for each new mechanism
             try:

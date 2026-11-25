@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Basics of RME Propagation
 =========================

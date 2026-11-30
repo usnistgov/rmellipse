@@ -5,7 +5,7 @@ Rocky Mountain Ellipse (RME) is a software package designed to provide an explic
 
 2. AnnotatedArray to define xarray.DataArray structure specifications.
 
-3. GroupSaveable for serializing heirarchical objects to [HDF5](https://www.hdfgroup.org/solutions/hdf5/).
+3. GroupSaveable for serializing hierarchical objects to [HDF5](https://www.hdfgroup.org/solutions/hdf5/).
 
 Please see the [documentation](https://pages.nist.gov/rmellipse-ipages).
 

@@ -61,7 +61,7 @@ Files are served on localhost on port 8000.
 
     tools/docs.sh serve
 
-Open the webpage (in a seperate console).
+Open the webpage (in a separate console).
 
 .. code-block:: console
 

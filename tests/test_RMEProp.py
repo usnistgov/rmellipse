@@ -217,7 +217,7 @@ def test_mc_linear_propagate_options():
     test1.umech_id
 
     # check thatturning sensitivity on and montecarlo off gives nothing
-    # in the mc data and leaves the sensitvity alone
+    # in the mc data and leaves the sensitivity alone
     myprop.settings['sensitivity'] = True
     myprop.settings['montecarlo_sims'] = 0
 
@@ -261,7 +261,7 @@ def test_mc_linear_propagate_options():
     test1.umech_id
 
     # check thatturning sensitivity on and montecarlo off gives nothing
-    # in the mc data and leaves the sensitvity alone
+    # in the mc data and leaves the sensitivity alone
     myprop.settings['sensitivity'] = True
     myprop.settings['montecarlo_sims'] = 0
 
@@ -375,7 +375,7 @@ def test_combine():
         combine_basename=basename,
     )
     err_count = np.sum([basename in p for p in m12.umech_id])
-    # we are only keeping 90% of variance, so we should have less erro vectors
+    # we are only keeping 90% of variance, so we should have less error vectors
     # than their are measurands (10 in this case)
     assert err_count < 10
 
@@ -401,7 +401,7 @@ def test_combine():
     # testing that the algorithm can handle when one of the
     # dimensions it creatas/then reduces across when concatenating
     # already exists. The generate error vector functions
-    # creats a dim called 'measdim' to average across and
+    # creates a dim called 'measdim' to average across and
     # generate PCA error vectors. Just checking it
     # can handle someone else using that dim name
     @prop.propagate

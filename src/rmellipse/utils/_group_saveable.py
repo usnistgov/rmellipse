@@ -4,7 +4,7 @@ The saveable_types module provides tools for saving/reading python objects.
 Every object saved to a group using this module will have (at least) the
 following attributes:
     * "__class__.__module__": Name of the module that contains the class.
-    * "__class__.__name__": Name of class (for intialization).
+    * "__class__.__name__": Name of class (for initialization).
     * "save_type": Indicates how the data are stored.
 
 The possible values for the save_type are:
@@ -14,7 +14,7 @@ The possible values for the save_type are:
     DICT_SAVEABLE: dict
     SLICE_SAVEABLE: slice
 
-GROUP_SAVEABLE ojects also have the following attributes:
+GROUP_SAVEABLE objects also have the following attributes:
     * "name": the name of the object
     * "unique_id": used to prevent saving the same data multiple times
 
@@ -98,12 +98,12 @@ NONETYPE = type(None)
 
 # usually h5py._hl.dataset.Dataset
 # TODO: eventually, we should define an interface for datasets
-# I'm using a dummy definition here to avoid an explict dependence on h5py
+# I'm using a dummy definition here to avoid an explicit dependence on h5py
 DATASET = NewType('DATASET', object)
 
 # usually, group are Union[h5py._hl.group.Group, h5py._hl.files.File]
 # TODO: eventually, we should define an interface for groups
-# I'm using a dummy definition here to avoid an explict dependence on h5py
+# I'm using a dummy definition here to avoid an explicit dependence on h5py
 GROUP = NewType('GROUP', object)
 
 SAVED = Union[DATASET, GROUP]
@@ -154,7 +154,7 @@ HUMAN_READABLE_KEY_TYPES = ['int', 'str']
 
 def get_function(module_name: str, function_name: str) -> Callable:
     """
-    Look up a function from a module name and funciton name.
+    Look up a function from a module name and function name.
 
     Parameters
     ----------
@@ -201,7 +201,7 @@ def get_class(module_name: str, class_name: str) -> type:
 
     """
     o_class = None
-    if class_name == 'NoneType':  # weridly, NoneType is not a class
+    if class_name == 'NoneType':  # weirdly, NoneType is not a class
         o_class = NONETYPE
 
     elif class_name == 'function':
@@ -574,7 +574,7 @@ def load_object(
     Parameters
     ----------
     saved_object : Union[GROUP, DATASET]
-        Group or datset that contains Python object.
+        Group or dataset that contains Python object.
 
     parent : GROUP_SAVEABLE, optional
         Parent of this object (Python object). The default is None.
@@ -642,7 +642,7 @@ def load_list_saveable(
         Group to initialize object from.
 
     group_class : type
-        Python class to instansiate.
+        Python class to instantiate.
 
     load_big_objects : bool
         If true, load big objects into structure.
@@ -674,7 +674,7 @@ def load_dict_saveable(
         Group to initialize object from.
 
     group_class : type
-        Python class to instansiate.
+        Python class to instantiate.
 
     Returns
     -------
@@ -722,12 +722,12 @@ def load_dataset_saveable(
         Group to initialize object from.
 
     dataset_class : type
-        Python class to instansiate.
+        Python class to instantiate.
 
     Returns
     -------
     DATASET_SAVEABLE
-        datset-like object initialized from group.
+        dataset-like object initialized from group.
 
     """
     o = None
@@ -756,12 +756,12 @@ def load_dataarray_saveable(
         Group to initialize object from.
 
     dataset_class : type
-        Python class to instansiate.
+        Python class to instantiate.
 
     Returns
     -------
     DATASET_SAVEABLE
-        datset-like object initialized from group.
+        dataset-like object initialized from group.
 
     """
     o = None
@@ -791,7 +791,7 @@ def load_dataarray_saveable(
     # print(data_set.name)
 
     if '__annotatedarray__.__module__' in o.attrs:
-        o = try_to_cast_annnotated_array(o)
+        o = try_to_cast_annotated_array(o)
 
     return o
 
@@ -804,7 +804,7 @@ def custom_formatwarning(msg, category, filename, lineno, line=None):
 # Override the default formatting behavior
 
 
-def try_to_cast_annnotated_array(o: object):
+def try_to_cast_annotated_array(o: object):
     old_format = warnings.formatwarning
     warnings.formatwarning = custom_formatwarning
     try:
@@ -846,7 +846,7 @@ def _load_ndarray(h5dataset, vlen_object_encoding: numpy.dtype = str) -> numpy.n
 
     # if the dtype was recorded, use that
     if 'dtype' in h5dataset.attrs:
-        # try to have the h5py enginer do type conversions
+        # try to have the h5py engineer do type conversions
         # as it reads it in (faster)
         try:
             data = numpy.array(h5dataset, dtype=h5dataset.attrs['dtype'])
@@ -880,7 +880,7 @@ def load_slice_saveable(group: GROUP, group_class: type) -> SLICE_SAVEABLE:
         Group to initialize object from.
 
     group_class : type
-        Python class to instansiate.
+        Python class to instantiate.
 
     Returns
     -------
@@ -905,7 +905,7 @@ def load_function_saveable(group: GROUP, group_class: type) -> FUNCTION_SAVEABLE
         Group to initialize object from.
 
     group_class : type
-        Python class to instansiate.
+        Python class to instantiate.
 
     Returns
     -------
@@ -936,15 +936,15 @@ class GroupSaveable(GROUP_SAVEABLE):
         groups. There should be a 1-1 mapping of objects to groups.
 
         * After initialization, the group saveable object is independent
-        from the goup that it was initialized from, and the group(s) it was
+        from the group that it was initialized from, and the group(s) it was
         saved to. So, changing the group saveable object does not change either
         the group it was initialized from, or the group(s) it was saved to.
 
-    Recomendations for derived classes
+    Recommendations for derived classes
     ----------------------------------
         * All attributes should be saveable types (see module description)
 
-        * The names of all attributes match the keywords of contructor
+        * The names of all attributes match the keywords of constructor
         keyword arguments. Ex. if the object has an attribute called "foo",
         the constructor will take a keyword argument called "foo".
 
@@ -1126,7 +1126,7 @@ class GroupSaveable(GROUP_SAVEABLE):
 
         If there is already an object with the same unique id in a
         parent's lookup table, then that is the real one, and this is a copy.
-        In that case, do not upate the lookup table.
+        In that case, do not update the lookup table.
 
         Parameters
         ----------
@@ -1258,11 +1258,11 @@ class GroupSaveable(GROUP_SAVEABLE):
         ----------
         key: str, optional
             Name of child. If None, check if the data has a name.
-            The defualt is None.
+            The default is None.
 
         data : SAVEABLE, optional
             Data to add. If None, initialize an empty group_saveable object.
-            The defualt is None.
+            The default is None.
 
         is_big_object: bool, optional
             If True, when this object is read from a file, it will

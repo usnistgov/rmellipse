@@ -11,7 +11,7 @@ import rmellipse as rme
 
 # Local directory for finding tests (the directory of this file)
 # Pytest is annoying on what the root actually is
-# so this gives a consisten, known location to build paths from
+# so this gives a consistent, known location to build paths from
 # that is OS independent
 LOCAL = Path(__file__).parents[0]
 
@@ -87,7 +87,7 @@ def test_validate_conventions():
         )
         bad_cov._validate_conventions()
 
-    # this should fail because covdofs plocs are named inproperly
+    # this should fail because covdofs plocs are named improperly
     with pytest.raises(RMEMeasFormatError):
         bad_cov = RMEMeas(
             name='bad',
@@ -197,7 +197,7 @@ def test_validate_conventions():
         )
         bad_cov._validate_conventions()
 
-        # this should fail because covdofs plocs are named inproperly
+        # this should fail because covdofs plocs are named improperly
     with pytest.raises(RMEMeasFormatError):
         bad_cov = RMEMeas(
             name='bad',
@@ -369,7 +369,7 @@ def test_stdunc():
     unc = m1.stdunc().cov
     assert not np.isclose(unc, 0)
 
-    # passing rad should yield 0 or deg zero if uncertainty circles arround
+    # passing rad should yield 0 or deg zero if uncertainty circles around
     unc = m1.stdunc(rad=True).cov
     assert np.isclose(unc, 0)
 
@@ -426,7 +426,7 @@ def test_cull_cov():
 #     assert read_nom.cov.shape[0] == 1
 #     assert (read_nom.nom == read.nom).all()
 
-#     # check tthe name functon
+#     # check the name function
 #     with h5py.File(LOCAL / 'mutable/tests.hdf5', 'w') as hf:
 #         oldname = test.name
 #         test.to_h5(hf, name='testname')

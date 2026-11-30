@@ -172,13 +172,11 @@ autoapi_ignore = [
     '*_archive*',
 ]
 # numpydoc_validation_checks = {"all","GL08"}
-numpydoc_validation_exclude = set(
-    [
-        r'\.undocumented_method$',
-        r'\.__repr__$',
-        r'\.__call_$',
-    ]
-)
+numpydoc_validation_exclude = set([
+    r'\.undocumented_method$',
+    r'\.__repr__$',
+    r'\.__call_$',
+])
 autoapi_python_class_content = 'both'
 
 autoapi_options = [

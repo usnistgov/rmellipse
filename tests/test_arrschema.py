@@ -8,7 +8,7 @@ import numpy as np
 import h5py
 from pydantic import BaseModel
 from typing import Literal
-import rmellipse.arrschema as arrschema
+from rmellipse import arrschema
 from rmellipse.utils import load_object, save_object, save_file, load_file
 
 
@@ -95,7 +95,6 @@ def test_arrschema_groupsaveable():
     with h5py.File(MUTABLE / 'arrschema_groupsaveable.h5', 'w') as f:
         save_object(f, 'zeros', zeros)
         read = load_object(f['zeros'])
-        ...
 
     save_file(MUTABLE / 'arrschema_groupsaveable_file.h5', zeros)
     new_zeros = load_file(MUTABLE / 'arrschema_groupsaveable_file.h5')

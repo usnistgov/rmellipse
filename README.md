@@ -102,4 +102,3 @@ The development of RMEllipse is partially funded through the [CHIPS Metrology pr
 ## Authors
 
 Daniel C. Gray, Joshua Kast, Zenn C. Roberts, Aaron M. Hagerstrom
-

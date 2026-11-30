@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Module defininf the Propagator Class."""
 
 import abc as _abc

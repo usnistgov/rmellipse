@@ -7,7 +7,8 @@ import numpy as np
 import uuid
 import copy
 from types import EllipsisType
-from typing import Mapping, Any, Tuple, Self, Callable
+from typing import Any, Self
+from collections.abc import Mapping, Callable
 from pathlib import Path
 import yaml
 import json
@@ -18,16 +19,16 @@ import jsonschema
 from jsonschema.exceptions import ValidationError as JsonSchemaValidationError
 import inspect
 import os
-from typing import Type
 from enum import Enum
 
 from typing import TYPE_CHECKING
+import string
 
 if TYPE_CHECKING:
     import xarray
 
 
-ALLOWED_SHAPE_SPECS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+ALLOWED_SHAPE_SPECS = string.ascii_letters
 ALLOWED_SHAPE_SPECS = list(ALLOWED_SHAPE_SPECS) + ['...', ...]
 UNSPECIFIED_SPECS = ('...', ...)
 
@@ -41,12 +42,9 @@ def can_cast_dtype(test: 'AnnotatedArray', dtype) -> bool:
 def _allowed_shape_spec(s: object):
     if isinstance(s, int):
         return True
-    if isinstance(s, type(...)):
-        return True
-    elif isinstance(s, str) and s in ALLOWED_SHAPE_SPECS:
-        return True
-    else:
-        return False
+    is_allowed_spec: bool = isinstance(s, str) and s in ALLOWED_SHAPE_SPECS
+    is_ellipsis: bool = isinstance(s, type(...))
+    return bool(is_allowed_spec or is_ellipsis)
 
 
 def convert_h5attrs_to_json_types(attrs: dict) -> dict:
@@ -156,9 +154,9 @@ class AnnotatedArray(xr.DataArray):
                     new = new.assign_coords({di: new.coords[di].astype(crd_dtype)})
                 else:
                     new_crd_vals = crd_schema['values']
-                    new = new.assign_coords(
-                        {di: np.array(new_crd_vals).astype(crd_dtype)}
-                    )
+                    new = new.assign_coords({
+                        di: np.array(new_crd_vals).astype(crd_dtype)
+                    })
 
         # recast coordinate and dimension names
         rev_new_shape_spec = list(new_shape_spec)[::-1]
@@ -179,9 +177,9 @@ class AnnotatedArray(xr.DataArray):
                     new = new.assign_coords({di: new.coords[di].astype(crd_dtype)})
                 else:
                     new_crd_vals = crd_schema['values']
-                    new = new.assign_coords(
-                        {di: np.array(new_crd_vals).astype(crd_dtype)}
-                    )
+                    new = new.assign_coords({
+                        di: np.array(new_crd_vals).astype(crd_dtype)
+                    })
 
         # cast to new dtype only if
         # a new dtype has been specified
@@ -335,7 +333,7 @@ class AnnotatedArray(xr.DataArray):
 
         # drop the dimensions no longer needed
         if drop_dims:
-            sel_dict = {k: 0 for k in drop_dims}
+            sel_dict = dict.fromkeys(drop_dims, 0)
             out = out.isel(sel_dict, drop=True)
 
         # rename dimensions as requested
@@ -407,13 +405,11 @@ class CoordinateSchema(dict):
         dtype: type | None = None,
         units: str | None = None,
     ):
-        self.update(
-            {
-                k: v
-                for k, v in zip(('values', 'dtype', 'units'), (values, dtype, units))
-                if v
-            }
-        )
+        self.update({
+            k: v
+            for k, v in zip(('values', 'dtype', 'units'), (values, dtype, units))
+            if v
+        })
 
 
 class ArraySchema(dict):
@@ -479,18 +475,16 @@ class ArraySchema(dict):
             raise Exception('shape and dims length must match')
         if any([not _allowed_shape_spec(s) for s in shape]):
             raise Exception('shape must be a letter or ...')
-        if any(
-            [
-                not isinstance(
-                    d,
-                    (
-                        str,
-                        type(Ellipsis),
-                    ),
-                )
-                for d in dims
-            ]
-        ):
+        if any([
+            not isinstance(
+                d,
+                (
+                    str,
+                    type(Ellipsis),
+                ),
+            )
+            for d in dims
+        ]):
             raise Exception('dims must be str or ...')
         if any([(s == '...') ^ (d == '...') for s, d in zip(shape, dims)]):
             raise Exception(

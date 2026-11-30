@@ -9,7 +9,7 @@ import warnings
 
 # These need to be imported this way to delay access
 # to the underlying classes to avoid a circular import error
-import rmellipse.propagators as propagators
+from rmellipse import propagators
 from rmellipse.arrschema import AnnotatedArray, ArraySchema, ValidationError
 from rmellipse.utils import GroupSaveable, load_object
 import h5py
@@ -426,9 +426,9 @@ class RMEMeas[A](GroupSaveable):
                     setattr(
                         self,
                         attr_name,
-                        attr.assign_coords(
-                            {'umech_id': attr.coords['umech_id'].astype('T')}
-                        ),
+                        attr.assign_coords({
+                            'umech_id': attr.coords['umech_id'].astype('T')
+                        }),
                     )
                 if self.covcats.dtype != np.dtype('T'):
                     self.covcats = self.covcats.astype('T')
@@ -747,7 +747,6 @@ class RMEMeas[A](GroupSaveable):
         self.cov = self.cov.sel(**keep2)
         self.covcats = self.covcats.sel(**keep1)
         self.covdofs = self.covdofs.sel(**keep1)
-        pass
 
     def make_umechs_unique(self, same_uid: bool = False):
         """
@@ -872,14 +871,14 @@ class RMEMeas[A](GroupSaveable):
             coords = {'umech_id': self.umech_id, 'categories': cats}
             values = np.ones((1, 1)).astype('T')
             values[...] = 'B'
-            self.covcats = xr.DataArray(values, dims=dims, coords=coords).assign_coords(
-                {'umech_id': [name]}
-            )
+            self.covcats = xr.DataArray(values, dims=dims, coords=coords).assign_coords({
+                'umech_id': [name]
+            })
         # otherwise, append a new row
         else:
-            new_row = xr.full_like(self.covcats[[0], ...], '').assign_coords(
-                {'umech_id': [name]}
-            )
+            new_row = xr.full_like(self.covcats[[0], ...], '').assign_coords({
+                'umech_id': [name]
+            })
             self.covcats = xr.concat(
                 [self.covcats, new_row],
                 dim='umech_id',
@@ -1203,9 +1202,9 @@ class RMEMeas[A](GroupSaveable):
         if len(categories) > 0:
             # add extra column for any new categories
             def empty_col(c):
-                return xr.full_like(self.covcats[:, [0]], '').assign_coords(
-                    {'categories': [c]}
-                )
+                return xr.full_like(self.covcats[:, [0]], '').assign_coords({
+                    'categories': [c]
+                })
 
             new_cols = [
                 empty_col(c) for c in categories if c not in self.covcats.categories
@@ -1919,7 +1918,8 @@ class RMEMeas[A](GroupSaveable):
                 # preallocate output
                 if output is None:
                     output = (
-                        xr.zeros_like(values)
+                        xr
+                        .zeros_like(values)
                         .expand_dims({use_dim: arr.coords[use_dim]}, axis=0)
                         .copy()
                     )

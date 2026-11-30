@@ -44,7 +44,7 @@ print(meas.nom)
 # This example adds a linear uncertainty mechanism with infinite degrees of
 # freedom, because
 # it comes from an external source we trust, and perturbs each element in the
-# nominal data set by 0.001.
+# nominal data set by 0.01.
 # We also add a unique ID to the mechanism name, because we want to be sure
 # that this mechanism will be fully independent in the event someone
 # uses it with other uncertainty objects they might create in their own
@@ -63,7 +63,7 @@ meas.add_umech(
 print(meas.stdunc(k=1).cov)
 
 # %%%
-# For linear uncertainties can calculate degrees of freedom
+# For linear uncertainties we can calculate degrees of freedom
 # associated with each measurand.
 print(meas.dof())
 

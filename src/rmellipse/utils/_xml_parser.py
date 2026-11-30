@@ -1,9 +1,9 @@
 """
-Backward compatability module for the Microwave Uncertainty Framework (MUF).
+Backward compatibility module for the Microwave Uncertainty Framework (MUF).
 
 The MUF saves csv files that are distributed across a folder system, with
 an XML file that points to these files and describes their relation ships
-to a nominal value. This module can parse that fodler structure, and save
+to a nominal value. This module can parse that folder structure, and save
 data into that structure so that other uncertainty object schemas in
 the package can read/write to them.
 """
@@ -65,7 +65,7 @@ class MUFMeasParser:
         super().__init__()
 
         self.etree = None
-        self.parmameter_dict = None
+        self.parameter_dict = None
         self.covariance_dict = None
         self.montecarlo_dict = None
         self.nominal_dict = None
@@ -85,7 +85,7 @@ class MUFMeasParser:
         """
         self.etree = DET.parse(file)
         self.name = self._parse_name()
-        self.parmameter_dict = self._parse_parameter_dict()
+        self.parameter_dict = self._parse_parameter_dict()
         self.covariance_dict = self._parse_covariance_dict()
         self.montecarlo_dict = self._parse_montecarlo_dict()
         self.nominal_dict = self._parse_nominal_dict()
@@ -174,7 +174,7 @@ class MUFMeasParser:
         # Erase old data to avoid confusion
         self.etree = None
         self.name = name
-        self.parmameter_dict = None
+        self.parameter_dict = None
         self.covariance_dict = None
         self.montecarlo_dict = None
         self.nominal_dict = None
@@ -226,7 +226,7 @@ class MUFMeasParser:
         target_dir : str
             directory where data should be saved
         save_fcn : callable, optional
-            function that saves data in the propper format. Should take
+            function that saves data in the proper format. Should take
             the data to be saved as the first argument and the file path as
             the second.
         save_fcn_extra_args : tuple, optional

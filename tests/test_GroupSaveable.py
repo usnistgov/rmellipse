@@ -76,7 +76,7 @@ def test_xrdataarrays():
         assert np.all(my_data.data == read.data)
 
 
-def test_primatives():
+def test_primitives():
     prims = ['asd', 1, 1.0, 'asf', bool]
 
     with h5.File(TEST_FILE, 'w') as f:

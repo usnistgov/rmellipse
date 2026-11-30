@@ -23,7 +23,7 @@ TEST_FILES = LOCALS / 'const'
 def test_load_without_schemaclass():
     # this file was made by test_arrscheme, so this file
     # doesn't have access to the annotated array class.
-    # this hsould throw a warning that the annotated array class isn't
+    # this should throw a warning that the annotated array class isn't
     # available, than return a normal DataArray with an AnnotatedArray that was
     with h5py.File(TEST_FILES / 'arrschema_groupsaveable.h5', 'r') as f:
         read = load_object(f['zeros'])

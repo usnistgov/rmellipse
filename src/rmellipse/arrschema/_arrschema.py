@@ -209,7 +209,7 @@ class AnnotatedArray(xr.DataArray):
 
         If extra coordinates are
         supplied they will be inserted at the first arbitrary dimension
-        specificier in the AnnotatedArray's schema ('...'). Coordinates
+        specifier in the AnnotatedArray's schema ('...'). Coordinates
         with set values can be ignored, and will be automatically inserted.
 
         Zero array is initialized with numpy.zeros.
@@ -445,7 +445,7 @@ class ArraySchema(dict):
             ellipses.
         dtype : type | None
             Type must be parseable by numpy's dtype (e.g. f8, c8, u8, etc).
-            None means no datatype requriement, can be Any.
+            None means no datatype requirement, can be Any.
         units : Mapping, optional
             Mapping of units to the array structure.
         coords : Mapping, optional
@@ -552,7 +552,7 @@ class ArraySchema(dict):
             Array to check.
         attach_schema : bool, optional
             If True, the schema is dumped into a string and
-            attatched to the attrs of the input data array.
+            attached to the attrs of the input data array.
             The default is True.
 
         Raises
@@ -571,7 +571,7 @@ class ArraySchema(dict):
         sym_map = {}
         for d, s in zip(self['dims'], self['shape']):
             # if its a symbolic dimension size
-            # according to first appearence of that symbol
+            # according to first appearance of that symbol
             # and check it against the existing sym_map
             if d != '...' and isinstance(s, str):
                 if s not in sym_map:

@@ -91,7 +91,7 @@ def test_arrschema_groupsaveable():
     zeros = ZerosComplex.from_dataarray(
         xr.DataArray(np.zeros((4, 4), dtype='f8')),
     )
-    # using load 0bject
+    # using load object
     with h5py.File(MUTABLE / 'arrschema_groupsaveable.h5', 'w') as f:
         save_object(f, 'zeros', zeros)
         read = load_object(f['zeros'])

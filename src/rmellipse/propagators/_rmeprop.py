@@ -7,7 +7,7 @@ on the xarray package.
 
 # These need to be imported this way to delay access
 # to the underlying classes to avoid a circular import error
-import rmellipse.propagators as propagators
+from rmellipse import propagators
 import rmellipse.uobjects as uobjs
 import numpy as np
 import xarray as xr
@@ -15,7 +15,8 @@ import time
 import uuid
 import warnings
 from functools import wraps
-from typing import Union, Callable, ParamSpec, TypeVar
+from typing import Union, ParamSpec, TypeVar
+from collections.abc import Callable
 
 # Define type variables to capture original signatures dynamically
 P = ParamSpec('P')  # Captures arguments (*args, **kwargs)
@@ -705,7 +706,7 @@ class RMEProp(propagators.Propagator):
                             newcats_bad = newcats[mechanism_index]
                             cats_bad = c[mechanism_index]
 
-                            for i in range(0, len(newcats_bad)):
+                            for i in range(len(newcats_bad)):
                                 badind = newcats_bad[i] != cats_bad[i]
                                 msg = (
                                     'CATEGORY MISMATCH on '
@@ -1075,7 +1076,7 @@ class RMEProp(propagators.Propagator):
             if self.settings['verbose']:
                 title = 'Propagating: ' + fun.__name__
                 underline = '-' * len(title)
-                print('')
+                print()
                 print(title)
                 print(underline)
                 t0 = time.time()
@@ -1154,7 +1155,7 @@ class RMEProp(propagators.Propagator):
     def _generate_error_vectors(
         measurements: tuple,
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         sensitivity: bool = False,
         combine_basename: str = 'combine',
         generate_across_dim: bool | str = False,
@@ -1305,10 +1306,10 @@ class RMEProp(propagators.Propagator):
         self,
         *measurements: 'uobjs.RMEMeas',
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         combine_basename: str = 'combined',
         add_uuid: bool = True,
-        combine_categories: dict[str] = {'Type': 'A'},
+        combine_categories: dict[str, str] = {'Type': 'A'},
     ) -> 'uobjs.RMEMeas':
         """
         Combine repeated measurements with uncertainty into a single measurement.
@@ -1420,7 +1421,7 @@ class RMEProp(propagators.Propagator):
             # tag all the new type a mechanisms with a uuid
             combine_categories['combine_id'] = str(uuid.uuid4())
             new_mechs = [str(k) for k in typeA.umech_id.values]
-            new_categories = {k: combine_categories for k in new_mechs}
+            new_categories = dict.fromkeys(new_mechs, combine_categories)
 
             # add extra rows to categories for each new mechanism
             try:
@@ -1506,10 +1507,10 @@ class RMEProp(propagators.Propagator):
         measurement: 'uobjs.RMEMeas',
         dim: str,
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         combine_basename: str = 'combined',
         add_uuid: bool = True,
-        combine_categories: dict[str] = {'Type': 'A'},
+        combine_categories: dict[str, str] = {'Type': 'A'},
     ) -> 'uobjs.RMEMeas':
         """
         Combine repeated measurements that are within a single RMEMeas object
@@ -1610,7 +1611,7 @@ class RMEProp(propagators.Propagator):
             # tag all the new type a mechanisms with a uuid
             combine_categories['combine_id'] = str(uuid.uuid4())
             new_mechs = [str(k) for k in typeA.umech_id.values]
-            new_categories = {k: combine_categories for k in new_mechs}
+            new_categories = dict.fromkeys(new_mechs, combine_categories)
 
             # add extra rows to categories for each new mechanism
             try:

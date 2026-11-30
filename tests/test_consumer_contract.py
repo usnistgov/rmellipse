@@ -21,7 +21,7 @@ from rmellipse.uobjects import RMEMeas, RMEMeasFormatError
 def _scalar_measurement(
     *,
     name: str,
-    nominal: complex | float,
+    nominal: complex,
     components: Mapping[str, complex | float],
     draws: Sequence[complex | float] | None = None,
     degrees_of_freedom: Mapping[str, float] | None = None,

@@ -32,9 +32,9 @@ uv sync
 ```
 This will generate the virtual environment for the package.
 
-Install git pre-commit:
+Install git hooks:
 ```
-uv run pre-commit install
+uv run prek install
 ```
 
 ### Running Local Tests

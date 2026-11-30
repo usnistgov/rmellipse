@@ -49,6 +49,7 @@ authors = [
   {name="Daniel C. Gray", email="daniel.c.gray@nist.gov" },
   {name = "Zenn C. Roberts",email = "zenn.roberts@nist.gov"},
   {name ="Aaron M. Hagerstrom", email = "aaron.hagerstrom@nist.gov"},
+  {name ="Michael K. Dawson Jr.", email = "michael.dawson@nist.gov"}
 
 ]
 description = "A package for propagating uncertainties according to the GUM."

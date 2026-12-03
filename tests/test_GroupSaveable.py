@@ -146,12 +146,10 @@ def test_dicts():
             group = save_object(grp, str(i), p, verbose=True)
             read = load_object(group)
             print(read)
-            assert all(
-                [
-                    kp == kr and vp == vr
-                    for (kp, vp), (kr, vr) in zip(p.items(), read.items())
-                ]
-            )
+            assert all([
+                kp == kr and vp == vr
+                for (kp, vp), (kr, vr) in zip(p.items(), read.items())
+            ])
 
 
 def test_functions():

@@ -7,7 +7,7 @@ on the xarray package.
 
 # These need to be imported this way to delay access
 # to the underlying classes to avoid a circular import error
-import rmellipse.propagators as propagators
+from rmellipse import propagators
 import rmellipse.uobjects as uobjs
 import numpy as np
 import xarray as xr
@@ -15,7 +15,8 @@ import time
 import uuid
 import warnings
 from functools import wraps
-from typing import Union, Callable, ParamSpec, TypeVar
+from typing import Union, ParamSpec, TypeVar
+from collections.abc import Callable
 
 # Define type variables to capture original signatures dynamically
 P = ParamSpec('P')  # Captures arguments (*args, **kwargs)
@@ -93,20 +94,17 @@ class RMEProp(propagators.Propagator):
             The default is True.
 
         """
+
         self.settings = dict(
             montecarlo_sims=montecarlo_sims,
             sensitivity=sensitivity,
             handle_common_grid_method=handle_common_grid_method,
             common_grid=common_grid,
             # Store independent top-level copies of mutable mapping settings.
-            common_coords=(
-                dict(common_coords) if common_coords is not None else None
-            ),
+            common_coords=(dict(common_coords) if common_coords is not None else None),
             vectorize=vectorize,
             verbose=verbose,
-            interp_kwargs=(
-                dict(interp_kwargs) if interp_kwargs is not None else None
-            ),
+            interp_kwargs=(dict(interp_kwargs) if interp_kwargs is not None else None),
         )
         """dict: Stores the current settings of the propagator."""
 
@@ -134,6 +132,7 @@ class RMEProp(propagators.Propagator):
             List of unique parameters.
 
         """
+
         args_param_lists = [
             m.umech_id if uobjs.RMEMeas._if_quacks(m) else [] for m in process_args
         ]
@@ -238,7 +237,11 @@ class RMEProp(propagators.Propagator):
         object
             xarray if m is an RMEMeas, type of m otherwise.
         """
-        if not isinstance(montecarlo_trials, (int, np.integer)) or montecarlo_trials < 0:
+
+        if (
+            not isinstance(montecarlo_trials, (int, np.integer))
+            or montecarlo_trials < 0
+        ):
             raise ValueError('montecarlo_trials must be a non-negative integer')
 
         if uobjs.RMEMeas._if_quacks(m) and m.mc is not None:
@@ -294,6 +297,7 @@ class RMEProp(propagators.Propagator):
             list of unique uncertainty mechanisms.
 
         """
+
         cov_output = None
         param_set = None
 
@@ -350,9 +354,9 @@ class RMEProp(propagators.Propagator):
                         umech_id=['nominal'] + param_set
                     )
                 # if the output is a tuple, and contains RMEMeas objects
-                elif isinstance(cov_output, tuple) and any(
-                    [hasattr(co, 'umech_id') for co in cov_output]
-                ):
+                elif isinstance(cov_output, tuple) and any([
+                    hasattr(co, 'umech_id') for co in cov_output
+                ]):
                     for i, p in enumerate(param_set):
                         covargsi = [
                             a.sel(umech_id=p) if hasattr(a, 'umech_id') else a
@@ -401,9 +405,9 @@ class RMEProp(propagators.Propagator):
                 )
 
             if type(cov_output) is tuple:
-                cov_output = tuple(
-                    [exp_nom(c) if type(c) is xr.DataArray else c for c in cov_output]
-                )
+                cov_output = tuple([
+                    exp_nom(c) if type(c) is xr.DataArray else c for c in cov_output
+                ])
             elif type(cov_output) is xr.DataArray:
                 cov_output = exp_nom(cov_output)
         return cov_output, param_set
@@ -448,6 +452,7 @@ class RMEProp(propagators.Propagator):
             New montecarlo dataset.
 
         """
+
         mc_output = None
         if process_kwargs is None:
             process_kwargs = {}
@@ -498,14 +503,13 @@ class RMEProp(propagators.Propagator):
                         if hasattr(out, 'sample_id') and 'sample_id' not in out.dims:
                             out = out.expand_dims('sample_id')
                         mc_output = xr.concat([mc_output, out], 'sample_id')
-                elif isinstance(mc_output, tuple) and any(
-                    [hasattr(co, 'sample_id') for co in mc_output]
-                ):
+                elif isinstance(mc_output, tuple) and any([
+                    hasattr(co, 'sample_id') for co in mc_output
+                ]):
                     mc_output = tuple(
                         (
                             co.expand_dims('sample_id')
-                            if hasattr(co, 'sample_id')
-                            and 'sample_id' not in co.dims
+                            if hasattr(co, 'sample_id') and 'sample_id' not in co.dims
                             else co
                         )
                         for co in mc_output
@@ -548,8 +552,6 @@ class RMEProp(propagators.Propagator):
             mc_output = process_fcn(*mc_args, **mc_kwargs)
 
         return mc_output
-
-        #
 
     @staticmethod
     def _repack_linear_and_mc_outputs(
@@ -618,9 +620,9 @@ class RMEProp(propagators.Propagator):
             if not montecarlo_trials:
                 mc_output = [None] * len(cov_output)
 
-            return tuple(
-                [handle_output(cov, mc) for cov, mc in zip(cov_output, mc_output)]
-            )
+            return tuple([
+                handle_output(cov, mc) for cov, mc in zip(cov_output, mc_output)
+            ])
         else:
             return handle_output(cov_output, mc_output)
 
@@ -704,7 +706,7 @@ class RMEProp(propagators.Propagator):
                             newcats_bad = newcats[mechanism_index]
                             cats_bad = c[mechanism_index]
 
-                            for i in range(0, len(newcats_bad)):
+                            for i in range(len(newcats_bad)):
                                 badind = newcats_bad[i] != cats_bad[i]
                                 msg = (
                                     'CATEGORY MISMATCH on '
@@ -1074,7 +1076,7 @@ class RMEProp(propagators.Propagator):
             if self.settings['verbose']:
                 title = 'Propagating: ' + fun.__name__
                 underline = '-' * len(title)
-                print('')
+                print()
                 print(title)
                 print(underline)
                 t0 = time.time()
@@ -1142,9 +1144,9 @@ class RMEProp(propagators.Propagator):
                 mc_avg = stacked.mean(dim=combine_across_dim)
 
             weights = np.random.normal(size=(err.shape[0], montecarlo_trials))
-            monte_typea = np.array(
-                [np.dot(err.T, weights[:, i]) for i in range(montecarlo_trials)]
-            ).T
+            monte_typea = np.array([
+                np.dot(err.T, weights[:, i]) for i in range(montecarlo_trials)
+            ]).T
             monte_typea = monte_typea.reshape(mc_avg.shape)
             mc_avg[...] += monte_typea
         return mc_avg
@@ -1153,7 +1155,7 @@ class RMEProp(propagators.Propagator):
     def _generate_error_vectors(
         measurements: tuple,
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         sensitivity: bool = False,
         combine_basename: str = 'combine',
         generate_across_dim: bool | str = False,
@@ -1215,9 +1217,7 @@ class RMEProp(propagators.Propagator):
             if n_single_values < 0:
                 raise ValueError('n_single_values must be > 0')
             if n_single_values < 1:
-                n_sv = (
-                    np.where(np.cumsum(sv) / np.sum(sv) > n_single_values)[0][0] + 1
-                )
+                n_sv = np.where(np.cumsum(sv) / np.sum(sv) > n_single_values)[0][0] + 1
             else:
                 n_sv = int(n_single_values)
             err = err[0:n_sv, :]
@@ -1312,10 +1312,10 @@ class RMEProp(propagators.Propagator):
         self,
         *measurements: 'uobjs.RMEMeas',
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         combine_basename: str = 'combined',
         add_uuid: bool = True,
-        combine_categories: dict[str] = {'Type': 'A'},
+        combine_categories: dict[str, str] = {'Type': 'A'},
     ) -> 'uobjs.RMEMeas':
         """
         Combine repeated measurements with uncertainty into a single measurement.
@@ -1427,24 +1427,24 @@ class RMEProp(propagators.Propagator):
             # tag all the new type a mechanisms with a uuid
             combine_categories['combine_id'] = str(uuid.uuid4())
             new_mechs = [str(k) for k in typeA.umech_id.values]
-            new_categories = {k: combine_categories for k in new_mechs}
+            new_categories = dict.fromkeys(new_mechs, combine_categories)
 
             # add extra rows to categories for each new mechanism
             try:
 
                 def empty_row(n):
-                    return xr.full_like(covcats[[0], ...], '').assign_coords(
-                        {'umech_id': [n]}
-                    )
+                    return xr.full_like(covcats[[0], ...], '').assign_coords({
+                        'umech_id': [n]
+                    })
 
                 new_rows = xr.concat([empty_row(n) for n in new_mechs], dim='umech_id')
                 covcats = xr.concat([covcats, new_rows], dim='umech_id')
 
                 # add extra column for any new categories
                 def empty_col(c):
-                    return xr.full_like(covcats[:, [0]], '').assign_coords(
-                        {'categories': [c]}
-                    )
+                    return xr.full_like(covcats[:, [0]], '').assign_coords({
+                        'categories': [c]
+                    })
 
                 new_cols = [
                     empty_col(c)
@@ -1513,10 +1513,10 @@ class RMEProp(propagators.Propagator):
         measurement: 'uobjs.RMEMeas',
         dim: str,
         error_of_mean: bool = False,
-        n_single_values: Union[float, int] = None,
+        n_single_values: float | None = None,
         combine_basename: str = 'combined',
         add_uuid: bool = True,
-        combine_categories: dict[str] = {'Type': 'A'},
+        combine_categories: dict[str, str] = {'Type': 'A'},
     ) -> 'uobjs.RMEMeas':
         """
         Combine repeated measurements that are within a single RMEMeas object
@@ -1615,24 +1615,24 @@ class RMEProp(propagators.Propagator):
             # tag all the new type a mechanisms with a uuid
             combine_categories['combine_id'] = str(uuid.uuid4())
             new_mechs = [str(k) for k in typeA.umech_id.values]
-            new_categories = {k: combine_categories for k in new_mechs}
+            new_categories = dict.fromkeys(new_mechs, combine_categories)
 
             # add extra rows to categories for each new mechanism
             try:
 
                 def empty_row(n):
-                    return xr.full_like(covcats[[0], ...], '').assign_coords(
-                        {'umech_id': [n]}
-                    )
+                    return xr.full_like(covcats[[0], ...], '').assign_coords({
+                        'umech_id': [n]
+                    })
 
                 new_rows = xr.concat([empty_row(n) for n in new_mechs], dim='umech_id')
                 covcats = xr.concat([covcats, new_rows], dim='umech_id')
 
                 # add extra column for any new categories
                 def empty_col(c):
-                    return xr.full_like(covcats[:, [0]], '').assign_coords(
-                        {'categories': [c]}
-                    )
+                    return xr.full_like(covcats[:, [0]], '').assign_coords({
+                        'categories': [c]
+                    })
 
                 new_cols = [
                     empty_col(c)

@@ -26,7 +26,8 @@ import importlib
 import numpy
 import xarray as xr
 from abc import ABC
-from typing import Union, NewType, Callable  # , TypeVar , abstractmethod
+from typing import Union, NewType
+from collections.abc import Callable
 from rmellipse.arrschema import AnnotatedArray
 import h5py
 import warnings
@@ -563,7 +564,7 @@ def save_function_saveable(
 
 
 def load_object(
-    saved_object: Union[GROUP, DATASET],
+    saved_object: GROUP | DATASET,
     parent: GROUP_SAVEABLE = None,
     load_big_objects: bool = True,
     vlen_object_encoding: str = str,
@@ -1084,8 +1085,7 @@ class GroupSaveable(GROUP_SAVEABLE):
             if self.parent is not None:
                 return self.parent.get_root()
 
-        else:
-            return self
+        return self
 
     def look_up_node(self, unique_id: str) -> GROUP_SAVEABLE:
         """

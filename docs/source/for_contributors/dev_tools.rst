@@ -76,4 +76,3 @@ on port 8080. Test scripts should go in the tests directory.
 .. code-block:: console
 
     tools/profile.sh tests/<test_script_name.py>
-

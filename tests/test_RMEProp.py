@@ -144,7 +144,6 @@ def test_common_grid_interp_common():
         assert all(r.cov.d1.values == interp_grid)
         # we should have the same dimension order
         assert r.nom.dims == m.nom.dims
-    pass
 
 
 def setup_VI(N=5):
@@ -505,12 +504,8 @@ def test_unvectorized_keyword_inputs_propagate_linear_and_mc_rows(multiple_outpu
 def test_unvectorized_monte_carlo_preserves_a_single_stochastic_trial():
     measurement = RMEMeas(
         name='one trial',
-        cov=xr.DataArray(
-            [10.0], dims='umech_id', coords={'umech_id': ['nominal']}
-        ),
-        mc=xr.DataArray(
-            [9.5], dims='sample_id', coords={'sample_id': [0]}
-        ),
+        cov=xr.DataArray([10.0], dims='umech_id', coords={'umech_id': ['nominal']}),
+        mc=xr.DataArray([9.5], dims='sample_id', coords={'sample_id': [0]}),
     )
     propagator = RMEProp(
         sensitivity=False,
@@ -534,12 +529,8 @@ def test_unvectorized_monte_carlo_preserves_a_single_stochastic_trial():
 def test_montecarlo_combine_adds_type_a_noise_to_every_trial(monkeypatch):
     measurement = RMEMeas(
         name='combine samples',
-        cov=xr.DataArray(
-            [15.0], dims='umech_id', coords={'umech_id': ['nominal']}
-        ),
-        mc=xr.DataArray(
-            [10.0, 20.0], dims='sample_id', coords={'sample_id': [0, 1]}
-        ),
+        cov=xr.DataArray([15.0], dims='umech_id', coords={'umech_id': ['nominal']}),
+        mc=xr.DataArray([10.0, 20.0], dims='sample_id', coords={'sample_id': [0, 1]}),
     )
     monkeypatch.setattr(
         np.random,
@@ -654,12 +645,6 @@ def test_generate_error_vectors_uses_requested_observation_axis():
     )
 
 
-if __name__ == '__main__':
-    # test_combine()
-    test_covcats_collisions()
-    pass
-
-
 # ---------------------------------------------------------------------------
 # Type A error vectors: error_of_mean for scalars and complex Re/Im covariance
 # ---------------------------------------------------------------------------
@@ -682,9 +667,9 @@ def _type_a_vectors(combined):
     cov = combined.cov
     nominal = cov.sel(umech_id='nominal').values.reshape(-1)
     mechanisms = [str(u) for u in cov.umech_id.values if str(u) != 'nominal']
-    return np.array(
-        [cov.sel(umech_id=u).values.reshape(-1) - nominal for u in mechanisms]
-    )
+    return np.array([
+        cov.sel(umech_id=u).values.reshape(-1) - nominal for u in mechanisms
+    ])
 
 
 def _reim_covariance(vectors):
@@ -763,3 +748,8 @@ def test_combine_complex_scalar_preserves_reim_covariance(error_of_mean):
     np.testing.assert_allclose(
         _reim_covariance(_type_a_vectors(combined)), expected, atol=1e-12
     )
+
+
+if __name__ == '__main__':
+    # test_combine()
+    test_covcats_collisions()

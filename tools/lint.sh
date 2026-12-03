@@ -1,1 +1,3 @@
-uv run pre-commit run --all-files
+#! /usr/bin/env sh
+
+uv run prek run --all-files

@@ -32,9 +32,9 @@ uv sync
 ```
 This will generate the virtual environment for the package.
 
-Install git pre-commit:
+Install git hooks:
 ```
-uv run pre-commit install
+uv run prek install
 ```
 
 ### Running Local Tests
@@ -102,4 +102,3 @@ The development of RMEllipse is partially funded through the [CHIPS Metrology pr
 ## Authors
 
 Daniel C. Gray, Joshua Kast, Zenn C. Roberts, Aaron M. Hagerstrom
-

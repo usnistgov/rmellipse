@@ -1660,7 +1660,7 @@ class RMEMeas[A](GroupSaveable):
         kwargs = dict(indexers=indexers, method=method, tolerance=tolerance)
         cov = self.cov.sel(**kwargs, **indexers_kwargs)
         if self.mc is not None:
-            mc = mc = self.mc.sel(**kwargs, **indexers_kwargs)
+            mc = self.mc.sel(**kwargs, **indexers_kwargs)
         else:
             mc = None
 

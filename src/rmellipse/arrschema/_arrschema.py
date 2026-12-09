@@ -472,9 +472,9 @@ class ArraySchema(dict):
 
         # validate shape/dims/dtype
         if len(shape) != len(dims):
-            raise Exception('shape and dims length must match')
+            raise ValueError('shape and dims length must match')
         if any([not _allowed_shape_spec(s) for s in shape]):
-            raise Exception('shape must be a letter or ...')
+            raise ValueError('shape must be a letter or ...')
         if any([
             not isinstance(
                 d,
@@ -485,9 +485,9 @@ class ArraySchema(dict):
             )
             for d in dims
         ]):
-            raise Exception('dims must be str or ...')
+            raise TypeError('dims must be str or ...')
         if any([(s == '...') ^ (d == '...') for s, d in zip(shape, dims)]):
-            raise Exception(
+            raise ValueError(
                 'unspecified shapes specs (...) must have unspecified dimension names. Specified shapes must have specified dimension names.'
             )
 
@@ -519,7 +519,7 @@ class ArraySchema(dict):
         if units is not None:
             # units should be specified.
             if not isinstance(units, str):
-                raise Exception(
+                raise TypeError(
                     'Units must be specified for top level data, if unitless: "arb"'
                 )
             self.update(units=units)

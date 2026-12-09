@@ -645,6 +645,111 @@ def test_generate_error_vectors_uses_requested_observation_axis():
     )
 
 
+# ---------------------------------------------------------------------------
+# Type A error vectors: error_of_mean for scalars and complex Re/Im covariance
+# ---------------------------------------------------------------------------
+
+_EOM_SAMPLES = np.array([1.0, 2.0, 3.0, 4.0])
+_EOM_STD = np.std(_EOM_SAMPLES, ddof=1)
+
+
+def _combine_rows(rows, error_of_mean, dims=('x',)):
+    prop = RMEProp(sensitivity=True)
+    measurements = [
+        RMEMeas.from_nom(f'm{i}', xr.DataArray(np.asarray(row), dims=list(dims)))
+        for i, row in enumerate(rows)
+    ]
+    return prop.combine(*measurements, error_of_mean=error_of_mean, add_uuid=False)
+
+
+def _type_a_vectors(combined):
+    """Return the combine error vectors (rows) as perturbation minus nominal."""
+    cov = combined.cov
+    nominal = cov.sel(umech_id='nominal').values.reshape(-1)
+    mechanisms = [str(u) for u in cov.umech_id.values if str(u) != 'nominal']
+    return np.array([
+        cov.sel(umech_id=u).values.reshape(-1) - nominal for u in mechanisms
+    ])
+
+
+def _reim_covariance(vectors):
+    stacked = np.hstack([vectors.real, vectors.imag])
+    return stacked.T @ stacked
+
+
+@pytest.mark.parametrize('error_of_mean, scale', [(False, 1.0), (True, 0.5)])
+def test_combine_scalar_respects_error_of_mean(error_of_mean, scale):
+    # n = 4 samples, so the error of the mean is std / sqrt(4) = std / 2.
+    rows = [np.atleast_1d(s) for s in _EOM_SAMPLES]
+
+    combined = _combine_rows(rows, error_of_mean)
+
+    np.testing.assert_allclose(combined.stdunc().cov.values, [_EOM_STD * scale])
+
+
+@pytest.mark.parametrize('error_of_mean', [False, True])
+def test_combine_scalar_matches_the_same_scatter_inside_a_vector(error_of_mean):
+    scalar = _combine_rows([np.atleast_1d(s) for s in _EOM_SAMPLES], error_of_mean)
+    vector = _combine_rows([[s, 0.0] for s in _EOM_SAMPLES], error_of_mean)
+
+    np.testing.assert_allclose(
+        scalar.stdunc().cov.values[0], vector.stdunc().cov.values[0]
+    )
+
+
+@pytest.mark.parametrize('error_of_mean, scale', [(False, 1.0), (True, 0.5)])
+def test_combine_across_dim_scalar_respects_error_of_mean(error_of_mean, scale):
+    prop = RMEProp(sensitivity=True)
+    measurement = RMEMeas.from_nom(
+        'm', xr.DataArray(_EOM_SAMPLES.reshape(-1, 1), dims=['rep', 'x'])
+    )
+
+    combined = prop.combine_across_dim(
+        measurement, 'rep', error_of_mean=error_of_mean, add_uuid=False
+    )
+
+    np.testing.assert_allclose(combined.stdunc().cov.values, [_EOM_STD * scale])
+
+
+@pytest.mark.parametrize('error_of_mean', [False, True])
+def test_combine_complex_preserves_reim_sample_covariance(error_of_mean):
+    rng = np.random.default_rng(7)
+    n = 12
+    real = rng.normal(size=(n, 3))
+    # Correlated, unequal-variance imaginary parts make the Re/Im split matter.
+    imag = 0.6 * real + 0.3 * rng.normal(size=(n, 3))
+    samples = real + 1j * imag
+
+    combined = _combine_rows(list(samples), error_of_mean)
+
+    deviations = samples - samples.mean(axis=0)
+    stacked = np.hstack([deviations.real, deviations.imag])
+    expected = stacked.T @ stacked / (n - 1)
+    if error_of_mean:
+        expected = expected / n
+    np.testing.assert_allclose(
+        _reim_covariance(_type_a_vectors(combined)), expected, atol=1e-12
+    )
+
+
+@pytest.mark.parametrize('error_of_mean', [False, True])
+def test_combine_complex_scalar_preserves_reim_covariance(error_of_mean):
+    real = np.array([1.0, 2.0, 3.0, 4.0, 2.5])
+    imag = np.array([0.5, 0.1, 1.2, 0.9, 0.3])
+    samples = real + 1j * imag
+    n = samples.size
+
+    combined = _combine_rows([np.atleast_1d(s) for s in samples], error_of_mean)
+
+    deviations = np.column_stack([real - real.mean(), imag - imag.mean()])
+    expected = deviations.T @ deviations / (n - 1)
+    if error_of_mean:
+        expected = expected / n
+    np.testing.assert_allclose(
+        _reim_covariance(_type_a_vectors(combined)), expected, atol=1e-12
+    )
+
+
 if __name__ == '__main__':
     # test_combine()
     test_covcats_collisions()

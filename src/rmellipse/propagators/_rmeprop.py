@@ -1192,33 +1192,39 @@ class RMEProp(propagators.Propagator):
             nominals = np.array([m.nom.values.flatten() for m in measurements])
             mu = np.mean(nominals, axis=0)
 
-        unique, counts = np.unique(nom_shape, return_counts=True)
+        # Treat complex data as (Re, Im) pairs so the full real/imaginary
+        # covariance is preserved. A complex std collapses everything onto
+        # the real axis, and a complex SVD only preserves the Hermitian
+        # covariance (the Re/Im split depends on an arbitrary phase).
+        deviations = nominals - mu
+        is_complex = np.iscomplexobj(deviations)
+        n_features = deviations.shape[1]
+        if is_complex:
+            deviations = np.hstack([deviations.real, deviations.imag])
 
-        if len(unique) == 1 and unique[0] == 1:
-            # do standard deviation
-            err = np.array([[np.std(nominals - mu, ddof=1)]])
+        # PCA also covers scalars: for a single column the SVD reduces to the
+        # sample standard deviation, and error_of_mean is applied uniformly.
+        u, sv, vt = np.linalg.svd(deviations, full_matrices=False)
 
-        else:
-            # do pca
-            u, sv, vt = np.linalg.svd(nominals - mu, full_matrices=False)
+        # create error vectors
+        n_or_one = 1
+        if error_of_mean:
+            n_or_one = nominals.shape[0]
+        err = np.abs(np.diag(sv)) / np.sqrt(n_or_one * (nominals.shape[0] - 1)) @ vt
 
-            # create error vectors
-            n_or_one = 1
-            if error_of_mean:
-                n_or_one = nominals.shape[0]
-            err = np.abs(np.diag(sv)) / np.sqrt(n_or_one * (nominals.shape[0] - 1)) @ vt
+        # decide how many single values to add as uncertainty mechanisms
+        if n_single_values is not None and n_single_values != 1:
+            if n_single_values < 0:
+                raise ValueError('n_single_values must be > 0')
+            if n_single_values < 1:
+                n_sv = np.where(np.cumsum(sv) / np.sum(sv) > n_single_values)[0][0] + 1
+            else:
+                n_sv = int(n_single_values)
+            err = err[0:n_sv, :]
 
-            # decide how many single values to add as uncertainty mechanisms
-            if n_single_values is not None and n_single_values != 1:
-                if n_single_values < 0:
-                    raise ValueError('n_single_values must be > 0')
-                if n_single_values < 1:
-                    n_sv = (
-                        np.where(np.cumsum(sv) / np.sum(sv) > n_single_values)[0][0] + 1
-                    )
-                else:
-                    n_sv = int(n_single_values)
-                err = err[0:n_sv, :]
+        if is_complex:
+            # recombine (Re, Im) columns into complex error vectors
+            err = err[:, :n_features] + 1j * err[:, n_features:]
         type_a = err + mu
 
         # reshape to match original dimensions
@@ -1597,8 +1603,7 @@ class RMEProp(propagators.Propagator):
         if self.settings['sensitivity']:
             param_set = RMEProp._get_unique_umech_id(measurement)
 
-            # get unique categories from the RMEMeas object
-            print('Before')
+            # get unique categories from the RMEMeas obect
             covcats = RMEProp._get_new_categories(
                 param_set,
                 [measurement],
@@ -1606,7 +1611,6 @@ class RMEProp(propagators.Propagator):
                 sensitivity=self.settings['sensitivity'],
                 verbose=self.settings['verbose'],
             )
-            print('After')
             # assign the categories provided, tag with combine id
             # tag all the new type a mechanisms with a uuid
             combine_categories['combine_id'] = str(uuid.uuid4())

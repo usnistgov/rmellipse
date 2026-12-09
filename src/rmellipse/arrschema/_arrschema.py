@@ -519,7 +519,7 @@ class ArraySchema(dict):
         if units is not None:
             # units should be specified.
             if not isinstance(units, str):
-                Exception(
+                raise Exception(
                     'Units must be specified for top level data, if unitless: "arb"'
                 )
             self.update(units=units)

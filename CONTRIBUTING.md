@@ -54,6 +54,15 @@ Open a proposal.
 <!-- Which parts of the codebase? Could it break things or change numeric results? -->
 
 ## Related issues
+
+## Add a diagram if you want:
+```mermaid
+graph TD
+  A-->B;
+  A-->C;
+  B-->D;
+  C-->D;
+```
 ```
 
 

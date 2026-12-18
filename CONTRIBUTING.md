@@ -20,11 +20,11 @@ We're big enough to need some coordination and small enough to keep it light. Th
 (Watch out though: is someone relying on that "bug"? See [Hyrum's Law](https://www.hyrumslaw.com/).)
 
 # Proposals
-1. **Check** the [`proposed` issues](../../issues?label_name[]=Proposed) first. Your idea may already be there.
-2. **Open an issue** using the *Proposal* template. A paragraph or a pseudocode sample is plenty to start with.
+1. **Check** the `Proposal` issues first (~Proposal). Your idea may already be there.
+2. **Open an issue**. A paragraph or a pseudocode sample is plenty to start with.
 3. **Discuss** in the comments. The author keeps the description up to date as the idea develops.
-4. **Bring it to a meeting** when it's ready. Give some notice by commenting on the issue.
-5. **Decide.** If accepted, swap the label to `accepted` and note it at the top. If not, close the issue with a short reason.
+4. **Bring it to a meeting** when it's ready.
+5. **Decide.** If accepted, swap the label to `Accepted` and note it at the top. If not, close the issue with a short reason.
 6. **Implement.** Link the issue in your merge requests (`Closes #123` or `Related to #123`).
    Move useful material (motivation, examples) into the docs.
 

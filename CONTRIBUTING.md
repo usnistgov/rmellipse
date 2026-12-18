@@ -20,7 +20,7 @@ We're big enough to need some coordination and small enough to keep it light. Th
 (Watch out though: is someone relying on that "bug"? See [Hyrum's Law](https://www.hyrumslaw.com/).)
 
 # Proposals
-1. **Check** the `Proposal` issues first (~Proposal). Your idea may already be there.
+1. **Check** the `Proposal` issues first (click on: ~Proposal to see them). Your idea may already be there.
 2. **Open an issue**. A paragraph or a pseudocode sample is plenty to start with.
 3. **Discuss** in the comments. The author keeps the description up to date as the idea develops.
 4. **Bring it to a meeting** when it's ready.

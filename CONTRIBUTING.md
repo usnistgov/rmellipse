@@ -38,7 +38,7 @@ Open a proposal.
 
 # Sample proposal template:
 
-```markdown
+~~~markdown
 <!-- Fill in what's useful and delete the rest. A short proposal is fine. -->
 
 ## Why?
@@ -63,7 +63,7 @@ graph TD
   B-->D;
   C-->D;
 ```
-```
+~~~
 
 
 
